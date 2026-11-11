@@ -1,6 +1,16 @@
 /* 自動生成。編集元は content/journals/YYYY.json。生成: node scripts/build-journals.mjs */
 window.HIYOSHI_JOURNAL = [
   {
+    "id": "2026-11-10",
+    "date": "2026-11-10",
+    "place": "綱島",
+    "category": "稽古の記録",
+    "photo": "",
+    "title": "新しい工夫に、稽古の可能性を感じて。",
+    "excerpt": "総勢4名での稽古。Sさんに教えてもらった秘密兵器を試すと、刀禅との相性のよさを実感しました。これまでの積み重ねを深める、新たな研究の楽しみが増えました。",
+    "href": "journal-2026.html#entry-2026-11-10"
+  },
+  {
     "id": "2026-11-04",
     "date": "2026-11-04",
     "place": "日吉",
