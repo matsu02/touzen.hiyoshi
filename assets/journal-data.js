@@ -1,6 +1,16 @@
 /* 自動生成。編集元は content/journals/YYYY.json。生成: node scripts/build-journals.mjs */
 window.HIYOSHI_JOURNAL = [
   {
+    "id": "2026-11-24",
+    "date": "2026-11-24",
+    "place": "綱島",
+    "category": "稽古の記録",
+    "photo": "",
+    "title": "基本の先に見えてきた、稽古の奥深さ。",
+    "excerpt": "綱島で総勢5名の稽古。少し趣向を変えて取り組むなかで、仲間と稽古を重ねるからこそ得られる気づきがあり、日吉の顔なじみの皆さんの積み重ねを感じる一日になりました。",
+    "href": "journal-2026.html#entry-2026-11-24"
+  },
+  {
     "id": "2026-11-18",
     "date": "2026-11-18",
     "place": "日吉",
