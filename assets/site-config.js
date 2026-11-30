@@ -19,6 +19,14 @@ window.HIYOSHI_CONFIG = {
     {
       date: '2026-12-16',
       text: '12月第3週は、私の仕事の関係で稽古お休みです。ご注意ください。'
+    },
+    {
+      date: '2027-01-06',
+      text: '2027年の稽古はじめは1月5日(火)となります。'
+    },
+    {
+      date: '2027-01-21',
+      text: '1月第4週は、私の仕事の関係で稽古お休みです。ご注意ください。'
     }
   ],
   contactFormUrl: 'https://www.touzen.jp/contact/for_club',
