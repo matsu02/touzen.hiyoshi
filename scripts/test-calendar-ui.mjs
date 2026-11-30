@@ -118,8 +118,9 @@ test('loading resolves to the month and next practice, and selecting a day updat
   assert.equal(page.byClass('is-today').textContent, '16');
   assert.equal(page.byClass('practice-calendar__updated'), null);
   assert.equal(page.day('2026-09-29').getAttribute('aria-pressed'), 'true');
+  assert.equal(page.byClass('is-next'), page.day('2026-09-29'));
   assert.equal(page.day('2026-09-29').querySelector('.practice-calendar__marker').textContent, '綱島');
-  assert.match(page.day('2026-09-29').getAttribute('aria-label'), /綱島地区センター/);
+  assert.match(page.day('2026-09-29').getAttribute('aria-label'), /次の稽古、.*綱島地区センター/);
   assert.equal(page.day('2026-09-29').getAttribute('title'), '綱島地区センター');
   assert.match(page.byClass('practice-calendar__status').textContent, /稽古日の日付/);
   const chosen = page.day('2026-09-15');
@@ -127,6 +128,7 @@ test('loading resolves to the month and next practice, and selecting a day updat
   assert.equal(chosen, page.day('2026-09-15'), 'selecting a day keeps its focused DOM button');
   assert.equal(chosen.getAttribute('aria-pressed'), 'true');
   assert.equal(page.day('2026-09-29').getAttribute('aria-pressed'), 'false');
+  assert.deepEqual(page.root.querySelectorAll('.is-next'), [page.day('2026-09-29')]);
   assert.match(page.byClass('practice-calendar__details').textContent, /日吉地区センター/);
   assert.doesNotMatch(page.byClass('practice-calendar__details').textContent, /時刻未登録|会場は公開カレンダー|参加のご案内/);
 });
@@ -157,6 +159,7 @@ test('month navigation displays the new month, selects its event and distinguish
   next.click();
   assert.equal(page.byClass('practice-calendar__month').textContent, '2026年10月');
   assert.equal(page.root.querySelectorAll('.is-practice').length, 1);
+  assert.equal(page.byClass('is-next'), null);
   assert.match(page.byClass('practice-calendar__details').textContent, /日吉地区センター19:00–20:45刀禅/);
   next.click();
   assert.match(page.byClass('practice-calendar__status').textContent, /まだ取得していない期間/);
@@ -164,6 +167,28 @@ test('month navigation displays the new month, selects its event and distinguish
   previous.click(); previous.click(); previous.click();
   assert.equal(page.byClass('practice-calendar__month').textContent, '2026年8月');
   assert.match(page.byClass('practice-calendar__status').textContent, /この月の稽古予定はありません/);
+});
+
+test('a practice three years ago is visible and selectable without highlighting it as next', async () => {
+  const past = { title: '日吉地区センター', start: '2023-09-01', end: '2023-09-02', allDay: true };
+  const page = fixture({ payload: { ...payload, rangeStart: '2023-09-01', events: [past, ...payload.events] } });
+  await flush();
+  const [previous] = page.root.querySelectorAll('.practice-calendar__nav');
+  for (let months = 0; months < 36; months++) previous.click();
+  assert.equal(page.byClass('practice-calendar__month').textContent, '2023年9月');
+  assert.equal(page.byClass('is-next'), null);
+  page.day(past.start).click();
+  assert.match(page.byClass('practice-calendar__details').textContent, /2023年9月1日.*日吉地区センター/);
+});
+
+test('the highlight advances at the end of a practice while the calendar stays open', async () => {
+  const page = fixture({ payload, now: '2026-09-15T14:59:00Z' });
+  await flush();
+  assert.equal(page.byClass('is-next'), page.day('2026-09-15'));
+  page.setNow('2026-09-15T15:00:00Z');
+  page.fireTimeouts();
+  assert.equal(page.byClass('is-next'), page.day('2026-09-29'));
+  assert.match(page.title.textContent, /9月29日/);
 });
 
 test('network failure uses the packaged copy and reports that it is cached', async () => {

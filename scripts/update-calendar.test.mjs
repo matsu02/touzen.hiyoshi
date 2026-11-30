@@ -68,16 +68,16 @@ test('不正データ・未対応のタイムゾーンを拒否する', () => {
 });
 
 test('JSTの月境界で対象期間を作り、終了日を含めず重なる予定を選ぶ', () => {
-  assert.deepEqual(calendarRange(new Date('2026-12-31T15:00:00Z')), { rangeStart: '2026-12-01', rangeEnd: '2028-02-01' });
+  assert.deepEqual(calendarRange(new Date('2026-12-31T15:00:00Z')), { rangeStart: '2024-01-01', rangeEnd: '2028-02-01' });
   const data = calendarData([
-    { start: '2026-07-31', end: '2026-08-01', allDay: true },
-    { start: '2026-07-31', end: '2026-08-02', allDay: true },
+    { start: '2023-08-31', end: '2023-09-01', allDay: true },
+    { start: '2023-08-31', end: '2023-09-02', allDay: true },
     { start: '2027-10-01', end: '2027-10-02', allDay: true },
     { start: '2027-09-30', end: '2027-10-01', allDay: true }
   ], now);
-  assert.deepEqual(data.events.map(item => item.start), ['2026-07-31', '2027-09-30']);
+  assert.deepEqual(data.events.map(item => item.start), ['2023-08-31', '2027-09-30']);
   assert.equal(data.updatedAt, now.toISOString());
-  assert.equal(data.rangeStart, '2026-08-01');
+  assert.equal(data.rangeStart, '2023-09-01');
   assert.equal(data.rangeEnd, '2027-10-01');
 });
 
@@ -95,7 +95,7 @@ test('APIキーありなら繰り返し展開とページングを保ち、終�
   const data = await fetchCalendar({ calendarId: 'public@example.com', key: 'test-key', now, fetchImpl: async url => {
     const params = new URL(url).searchParams;
     assert.equal(params.get('singleEvents'), 'true');
-    assert.equal(params.get('timeMin'), '2026-08-01T00:00:00+09:00');
+    assert.equal(params.get('timeMin'), '2023-09-01T00:00:00+09:00');
     assert.equal(params.get('timeMax'), '2027-10-01T00:00:00+09:00');
     if (page++ === 0) return { ok: true, json: async () => ({ items: [
       { start: { date: '2026-09-29' }, end: { date: '2026-09-30' }, summary: '日吉' },

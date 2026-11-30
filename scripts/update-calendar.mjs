@@ -19,7 +19,8 @@ export function calendarRange(now = new Date()) {
   const year = Number(parts.find(part => part.type === 'year').value);
   const month = Number(parts.find(part => part.type === 'month').value) - 1;
   return {
-    rangeStart: dateString(new Date(Date.UTC(year, month - 1, 1))),
+    // 3年前の同月の月初から取得する。
+    rangeStart: dateString(new Date(Date.UTC(year - 3, month, 1))),
     // 当月から12か月先の月末まで。終了日は含まない。
     rangeEnd: dateString(new Date(Date.UTC(year, month + 13, 1)))
   };

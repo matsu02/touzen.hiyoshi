@@ -59,7 +59,7 @@
 
 /* 月カレンダー：予定がある日だけ色を付ける。 */
 .practice-calendar__toolbar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-.practice-calendar__month { flex: 1; font-family: var(--serif); font-size: 1.1rem; text-align: center; }
+.practice-calendar__month { flex: 1; font-family: var(--serif); font-size: 1.5rem; font-weight: 700; text-align: center; }
 .practice-calendar__nav {
   min-width: 40px;
   min-height: 40px;
@@ -94,7 +94,8 @@
 .practice-calendar__day.is-practice { background: #e6efdd; color: var(--ink); font-weight: 600; }
 .practice-calendar__day.is-practice:hover { border-color: #6b8660; }
 .practice-calendar__day.is-today { border-color: #789179; }
-.practice-calendar__day.is-selected { background: var(--ink); color: #fff; }
+.practice-calendar__day.is-selected { border-color: #6b8660; }
+.practice-calendar__day.is-next { background: var(--ink); color: #fff; }
 .practice-calendar__marker { max-width: 100%; padding-inline: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .65rem; letter-spacing: .02em; }
 .practice-calendar__status,
 .calendar-status { margin-top: 10px; font-size: .75rem; line-height: 1.7; color: var(--muted); }
@@ -125,7 +126,6 @@
   .practice-calendar__day { min-height: 44px; font-size: .84rem; }
   .practice-calendar__table td { padding: 2px; }
   .practice-calendar__toolbar { gap: 6px; }
-  .practice-calendar__month { font-size: 1.1rem; }
   .practice-calendar__nav { min-width: 36px; padding-inline: 7px; }
   .schedule-section .visit-info dl > div:first-child { border-top: 0; }
   .schedule-section .visit-info > h3 { font-size: 1.2rem; }

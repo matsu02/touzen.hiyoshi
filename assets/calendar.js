@@ -96,6 +96,7 @@
   let data = { state: 'loading', events: [] };
   let loading = false;
   let lastLoadStartedAt = -Infinity;
+  let refreshTimer;
   const toolbar = make('div', 'practice-calendar__toolbar');
   const previous = make('button', 'practice-calendar__nav', '‹');
   previous.type = 'button'; previous.setAttribute('aria-label', '前の月');
@@ -140,7 +141,7 @@
     details.append(list);
   }
 
-  function renderMonth() {
+  function renderMonth(nextDay) {
     const label = `${year}年${month + 1}月`;
     heading.textContent = label;
     caption.textContent = `${label}の稽古日程。会場名のある日付を選ぶと時刻と会場を確認できます。`;
@@ -174,8 +175,10 @@
         cell.classList.add('has-practice');
         day.type = 'button';
         day.classList.add('is-practice');
+        day.classList.toggle('is-next', key === nextDay);
         day.classList.toggle('is-selected', key === selectedDay);
-        day.setAttribute('aria-label', `${dayFormatter.format(parseDate(key))}、${venueNames}、稽古${events.length}件。時刻と会場を表示`);
+        const nextLabel = key === nextDay ? '次の稽古、' : '';
+        day.setAttribute('aria-label', `${nextLabel}${dayFormatter.format(parseDate(key))}、${venueNames}、稽古${events.length}件。時刻と会場を表示`);
         day.setAttribute('title', venueNames);
         day.setAttribute('aria-pressed', String(key === selectedDay));
         day.setAttribute('aria-controls', details.id);
@@ -209,9 +212,8 @@
     renderDetails();
   }
 
-  function renderNext() {
+  function renderNext(next) {
     if (!title) return;
-    const next = nextEvent(data.events, now);
     if (next) {
       title.textContent = dayFormatter.format(next.start);
       const ongoing = next.start <= now ? next.allDay ? '（本日の開催予定）' : '（開催中）' : '';
@@ -228,11 +230,11 @@
     year = date.getUTCFullYear(); month = date.getUTCMonth();
     followCurrentMonth = false;
     selectedManually = false;
-    renderMonth();
+    renderCalendar();
   };
   previous.addEventListener('click', () => moveMonth(-1));
   next.addEventListener('click', () => moveMonth(1));
-  renderMonth(); renderNext();
+  renderCalendar();
 
   function updateClock() {
     now = Date.now();
@@ -244,6 +246,15 @@
       month = Number(today.slice(5, 7)) - 1;
     }
     if (!selectedManually) selectedDay = '';
+  }
+
+  function renderCalendar() {
+    window.clearTimeout(refreshTimer);
+    updateClock();
+    const upcoming = nextEvent(data.events, now);
+    renderMonth(upcoming ? dayKey(upcoming.start) : '');
+    renderNext(upcoming);
+    if (upcoming) refreshTimer = window.setTimeout(renderCalendar, Math.min(upcoming.end - now, DAY));
   }
 
   async function loadCalendar() {
@@ -273,15 +284,13 @@
     } finally {
       window.clearTimeout(timer);
       loading = false;
-      updateClock();
       root.setAttribute('aria-busy', 'false');
-      renderMonth(); renderNext();
+      renderCalendar();
     }
   }
   function resumeCalendar() {
     if (document.hidden) return;
-    updateClock();
-    renderMonth(); renderNext();
+    renderCalendar();
     // pageshow and visibilitychange can describe the same return to the app.
     if (Date.now() - lastLoadStartedAt >= 1000) loadCalendar();
   }
