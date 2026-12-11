@@ -1,6 +1,16 @@
 /* 自動生成。編集元は content/journals/YYYY.json。生成: node scripts/build-journals.mjs */
 window.HIYOSHI_JOURNAL = [
   {
+    "id": "2026-12-09",
+    "date": "2026-12-09",
+    "place": "日吉",
+    "category": "稽古の記録",
+    "photo": "",
+    "title": "福島から初参加、刀禅で出会う新しい感覚。",
+    "excerpt": "福島から初参加の方を迎え、日吉で総勢3名の稽古。刀禅の基本にじっくり取り組み、初めての感覚を味わいながら、ひとり稽古を続けるためのヒントもお伝えしました。",
+    "href": "journal-2026.html#entry-2026-12-09"
+  },
+  {
     "id": "2026-12-01",
     "date": "2026-12-01",
     "place": "綱島",
